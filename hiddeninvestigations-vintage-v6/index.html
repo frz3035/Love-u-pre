@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+      <meta charset="UTF-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <!-- Basic Meta Tags -->
+      <title>
+        Hidden Investigations - Cybersecurity Research, Offensive Security
+      </title>
+      <meta name="description" content="Hidden Investigations is a cybersecurity collective specializing in offensive security, vulnerability research, and real-world threat analysis. Founded by Sakibul Ali Khan, we bridge the gap between CTF competitions and digital defense.">
+      <meta name="keywords" content="Hidden Investigations, Hidden Investigation, Cybersecurity, CTF, Vulnerability Research, Offensive Security, Security Training, Bug Bounty, Security Team, Sakibul Ali Khan">
+      <meta name="author" content="Hidden Investigations">
+      <meta name="robots" content="index, follow">
+      <!-- Open Graph Meta Tags -->
+      <meta property="og:title" content="Hidden Investigations - Cybersecurity Research and Offensive Security">
+      <meta property="og:description" content="Hidden Investigations is a cybersecurity-driven team advancing digital security through CTF competitions, security research, and adversary simulation. We transform curiosity into impactful security solutions.">
+      <meta property="og:url" content="https://hiddeninvestigations.net">
+      <meta property="og:type" content="website">
+      <meta property="og:image" content="images/logo.webp">
+      <!-- Twitter Meta Tags -->
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:title" content="Hidden Investigations - Cybersecurity Research and Offensive Security">
+      <meta name="twitter:description" content="Cybersecurity team specializing in vulnerability research, CTF challenges, and adversary simulation. Bridging the gap between offensive security and real-world defense.">
+      <meta name="twitter:image" content="https://hiddeninvestigations.net/images/logo.webp">
+      <meta name="twitter:site" content="@hisecuritylab">
+      <!-- Canonical Link -->
+      <link rel="canonical" href="https://hiddeninvestigations.net">
+      <!-- Additional Meta Tags -->
+      <meta name="theme-color" content="#222222">
+      <meta name="format-detection" content="telephone=no">
+      <meta name="application-name" content="Hidden Investigations">
+      <meta name="apple-mobile-web-app-title" content="Hidden Investigations">
+      <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+      <meta name="keywords" content="HiddenInvestigations, Hidden Investigation, HiddenInvestigations.net, cybersecurity research, offensive security, vulnerability research, CTF challenges, digital defense, security training, bug bounty, Sakibul Ali Khan, security collective">
+      <link rel="manifest" href="/manifest.json">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+ 
+      <!-- Bootstrap 5 CSS -->
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+      
+      <link rel="stylesheet" href="css/style_1.css">
+      <link rel="stylesheet" href="css/style.css">
+      <link rel="icon" href="images/logo.svg" type="image/x-icon">
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "Hidden Investigations",
+          "url": "https://hiddeninvestigations.net",
+          "logo": "https://hiddeninvestigations.net/images/logo.webp",
+          "sameAs": [
+            "https://www.linkedin.com/company/hiddeninvestigations",
+            "https://www.facebook.com/hiddeninvestigations",
+            "https://x.com/hisecuritylab"
+          ],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "email": "hi@hiddeninvestigations.net",
+            "contactType": "Contact"
+          }
+        }
+      </script>
+      <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link rel="stylesheet" href="vintage2.css" />
+    <style>
+      /* Enhanced Animations and Vintage Theme */
+      @keyframes fadeInUpVintage {
+        0% {
+          opacity: 0;
+          transform: translateY(30px) scale(0.95);
+          filter: sepia(0.5);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+          filter: sepia(0.2);
+        }
+      }
+      
+      @keyframes parchmentAppear {
+        0% {
+          opacity: 0;
+          transform: scale(0.9) rotate(-1deg);
+          filter: sepia(1) brightness(0.9);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) rotate(0);
+          filter: sepia(0.3) brightness(1);
+        }
+      }
+      
+      .vintage-theme {
+        font-family: 'Times New Roman', Times, serif;
+        color: #3c2f2f;
+      }
+      
+      .vintage-theme h2 {
+        font-family: 'Courier New', monospace;
+        color: #5c4033;
+        text-shadow: 1px 1px 2px rgba(139, 90, 43, 0.3);
+        animation: fadeInUpVintage 1.5s ease-out forwards;
+      }
+      
+      .vintage-theme p {
+        animation: fadeInUpVintage 1.5s ease-out forwards;
+        background: linear-gradient(to bottom, #f8f1e5 0%, #f2e6d0 100%);
+        padding: 15px;
+        border-radius: 5px;
+        border: 1px solid #d9c7a7;
+        box-shadow: 0 4px 8px rgba(92, 64, 51, 0.15);
+        position: relative;
+        line-height: 1.6;
+      }
+      
+      .vintage-theme p::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><rect width="100" height="100" fill="none" stroke="%235c4033" stroke-width="2"/></svg>');
+        pointer-events: none;
+        border-radius: 5px;
+      }
+      
+      .vintage-theme .team-card,
+      .vintage-theme .work-card {
+        animation: parchmentAppear 1.2s ease-out forwards;
+        background: #f9f3e3 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" opacity="0.03"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"></feTurbulence></filter><rect width="400" height="400" filter="url(%23noise)"></rect></svg>');
+        border: 1px solid #c9b18a;
+        box-shadow: 3px 3px 10px rgba(92, 64, 51, 0.2);
+        transition: all 0.4s ease;
+        position: relative;
+        z-index: 1;
+      }
+      
+      .vintage-theme .team-card:hover,
+      .vintage-theme .work-card:hover {
+        transform: translateY(-5px) rotate(0.5deg);
+        box-shadow: 5px 5px 15px rgba(92, 64, 51, 0.3);
+        filter: sepia(0.4) brightness(1.05);
+        z-index: 10;
+      }
+      
+      .vintage-theme .hero-content {
+        animation: fadeInUpVintage 2s ease-out;
+      }
+      
+      .vintage-theme .hero-image img {
+        animation: parchmentAppear 2.5s ease-out;
+        filter: sepia(0.3) contrast(1.1);
+        
+       
+      }
+      
+      .vintage-theme .chip {
+        transition: all 0.3s ease;
+        background: #e6d6bc;
+        color: #5c4033;
+        border: 1px solid #c9b18a;
+      }
+      
+      .vintage-theme .chip:hover,
+      .vintage-theme .chip.active {
+        background: #c9b18a;
+        color: #3c2f2f;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(92, 64, 51, 0.2);
+      }
+      
+      .vintage-theme form input,
+      .vintage-theme form textarea {
+        background: #f9f3e3;
+        border: 1px solid #c9b18a;
+        color: #3c2f2f;
+        transition: all 0.3s ease;
+      }
+      
+      .vintage-theme form input:focus,
+      .vintage-theme form textarea:focus {
+        box-shadow: 0 0 8px rgba(139, 90, 43, 0.4);
+        border-color: #8b5a2b;
+        background: #f8f1e5;
+      }
+      
+      .vintage-theme button {
+        background: linear-gradient(to bottom, #8b5a2b 0%, #5c4033 100%);
+        color: #f2e6d0;
+        border: 1px solid #3c2f2f;
+        transition: all 0.3s ease;
+      }
+      
+      .vintage-theme button:hover {
+        background: linear-gradient(to bottom, #5c4033 0%, #3c2f2f 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(92, 64, 51, 0.3);
+      }
+      
+      .vintage-theme .personal_link a {
+        color: #8b5a2b;
+        transition: all 0.3s ease;
+      }
+      
+      .vintage-theme .personal_link a:hover {
+        color: #5c4033;
+        text-shadow: 1px 1px 2px rgba(139, 90, 43, 0.3);
+      }
+      
+      .vintage-theme .footer {
+        background: linear-gradient(to bottom, #3c2f2f 0%, #2c2121 100%);
+        color: #c9b18a;
+        border-top: 2px solid #8b5a2b;
+      }
+      
+      .vintage-theme .social-links a {
+        color: #c9b18a;
+        transition: all 0.3s ease;
+      }
+      
+      .vintage-theme .social-links a:hover {
+        color: #f2e6d0;
+        transform: translateY(-3px);
+        text-shadow: 0 2px 4px rgba(194, 164, 114, 0.4);
+      }
+
+      /* Team Card Pop-up Effect */
+      .team-card {
+        position: relative;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        transform-origin: center bottom;
+      }
+      
+      .team-card::before {
+        content: '';
+        position: absolute;
+        top: -10px;
+        left: -10px;
+        right: -10px;
+        bottom: -10px;
+        background: rgba(139, 90, 43, 0.1);
+        border-radius: 8px;
+        z-index: -1;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      
+      .team-card:hover {
+        transform: scale(1.08) translateY(-8px);
+        box-shadow: 0 15px 30px rgba(92, 64, 51, 0.4) !important;
+        z-index: 100;
+      }
+      
+      .team-card:hover::before {
+        opacity: 1;
+      }
+      
+      .team-card img {
+        transition: all 0.5s ease;
+        filter: sepia(0.3);
+      }
+      
+      .team-card:hover img {
+        transform: scale(1.05);
+        filter: sepia(0.1) brightness(1.05);
+      }
+      
+      .team-card h3 {
+        transition: all 0.3s ease;
+      }
+      
+      .team-card:hover h3 {
+        color: #8b5a2b;
+        transform: translateY(-2px);
+      }
+      
+      .personal_link {
+        opacity: 0.8;
+        transition: all 0.3s ease;
+        transform: translateY(5px);
+      }
+      
+      .team-card:hover .personal_link {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      
+      /* NAVBAR STYLES - Bootstrap 5 Navbar */
+      .navbar {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+        background-color: transparent;
+        transition: background-color 0.3s ease;
+        padding: 0.5rem 1rem;
+      }
+      
+      .navbar.scrolled {
+        background-color: rgba(249, 243, 227, 0.9);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      
+      .navbar-brand {
+        display: flex;
+        align-items: center;
+      }
+      
+      .navbar-brand img {
+        height: 40px;
+        margin-right: 10px;
+      }
+      
+      .navbar-brand p {
+        margin: 0;
+        font-weight: 500;
+        color: #3c2f2f;
+      }
+      
+      .navbar-nav .nav-link {
+        color: #3c2f2f;
+        padding: 0.5rem 1rem;
+        transition: all 0.3s ease;
+      }
+      
+      .navbar-nav .nav-link:hover {
+        color: #8b5a2b;
+      }
+      
+      .dropdown-menu {
+        background: #f9f3e3;
+        border: 1px solid #c9b18a;
+        box-shadow: 0 5px 15px rgba(92, 64, 51, 0.2);
+      }
+      
+      .dropdown-item {
+        color: #3c2f2f;
+        transition: all 0.3s ease;
+      }
+      
+      .dropdown-item:hover {
+        background-color: #e6d6bc;
+        color: #5c4033;
+      }
+      
+      .navbar-toggler {
+        border: 1px solid #c9b18a;
+        padding: 0.25rem 0.5rem;
+        background-color: #f9f3e3; /* Vintage theme background color */
+      }
+      
+      .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%235c4033' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+      }
+      
+      /* Adjust main content to account for fixed navbar */
+      main.container.home {
+        margin-top: 80px; /* Adjust this value based on your navbar height */
+        width: 100%;
+        padding: 0 15px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      
+      /* Responsive additions only - maintaining all original styles */
+      @media (max-width: 768px) {
+        .hero-container {
+          flex-direction: column;
+        }
+        
+        .hero-image {
+          margin-top: 20px;
+        }
+        
+        .team-member {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        
+        .v-services-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        
+        .header-logo p {
+          display: none;
+        }
+        
+        .team-filter-bar {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+        
+        .chip {
+          margin: 5px;
+        }
+        
+        .footer-inner {
+          flex-direction: column;
+          text-align: center;
+        }
+        
+        .social-links {
+          margin-top: 15px;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+        
+        /* Mobile adjustments for pop-up effect */
+        .team-card:hover {
+          transform: scale(1.03) translateY(-5px);
+        }
+        
+        /* Mobile navbar adjustment */
+        .navbar {
+          position: fixed;
+          width: 100%;
+        }
+        
+        .navbar-collapse {
+          background-color: rgba(249, 243, 227, 0.98);
+          padding: 1rem;
+          border-radius: 0 0 5px 5px;
+          box-shadow: 0 5px 15px rgba(92, 64, 51, 0.2);
+        }
+        
+        /* Center the container on mobile */
+        main.container.home {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          margin-left: auto;
+          margin-right: auto;
+          padding: 0 15px;
+        }
+        
+        section {
+          width: 100%;
+          max-width: 100%;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .vintage-theme h2 {
+          font-size: 1.5rem;
+        }
+        
+        .vintage-theme p {
+          padding: 10px;
+          font-size: 14px;
+        }
+        
+        .team-card img {
+          max-width: 120px;
+        }
+        
+        .navbar-brand img {
+          max-height: 40px;
+        }
+        
+        form input,
+        form textarea {
+          font-size: 16px; /* Prevents zoom on iOS */
+        }
+        
+        /* Adjust main content for mobile */
+        main.container.home {
+          margin-top: 70px;
+          padding: 0 10px;
+        }
+        
+        /* Ensure all content fits within the viewport */
+        section {
+          width: 100%;
+          overflow-x: hidden;
+        }
+      }
+
+      /* Ensure images are responsive */
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+
+      /* Container max-width for very large screens */
+      .container.home {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+    </style>
+  </head>
+  <body class="vintage-theme">
+    <!-- Bootstrap 5 Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light" id="header">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">
+          <img src="images/logo.svg" alt="Hidden Investigations Logo">
+          <p>Hidden Investigations</p>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://hiddeninvestigations.medium.com/" target="_blank">Blog</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#hidden_about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#hidden_team">Team</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#hidden_work">Services</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="color: black;" onmouseover="this.style.backgroundColor='gold'; this.style.color='black';" onmouseout="this.style.backgroundColor='transparent'; this.style.color='black';">
+                Tools
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                <li><a class="dropdown-item" href="https://jspider.hiddeninvestigations.net/" target="_blank">JSpider</a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#hidden_collaboration">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+  <main class="container home">
+
+      <!-- Hero Section -->
+      <section id="hero">
+        <div class="hero-container">
+          <div class="hero-content">
+            <h2>Who We Are</h2>
+            <p>
+              Hidden Investigations is a cybersecurity-driven team committed to
+              advancing digital security through research, innovation, and
+              hands-on impact, bridging the gap between offensive security and
+              real-world defense.
+            </p>
+          </div>
+          <div class="hero-image">
+            <img src="images/mascot_full.webp" alt="About Us">
+          </div>
+        </div>
+      </section>
+
+      <!-- Mission Section -->
+      <section id="mission">
+        <h2>Our Mission</h2>
+        <p>
+          At Hidden Investigations, our mission is to uncover hidden security
+          threats, understand the mindset of real-world adversaries, and
+          contribute to a safer digital environment through offensive security
+          practices. We aim to bridge the gap between theory and application by
+          engaging in Capture The Flag (CTF) competitions, vulnerability research,
+          adversary simulation, and open-source tool development.
+        </p>
+        <p>
+          We believe that hands-on exploration, responsible disclosure, and
+          knowledge sharing are essential to strengthening cybersecurity. Our work
+          is driven by curiosity, technical precision, and a commitment to
+          continuous learning. Through collaboration and innovation, we strive to
+          support the global security community and inspire the next generation of
+          cybersecurity professionals.
+        </p>
+        <div id="hidden_about"></div>
+      </section>
+
+      <!-- About Us Section -->
+      <section id="about">
+        <h2>About Us</h2>
+        <p>
+          Hidden Investigations began as a small group of cybersecurity
+          enthusiasts driven by curiosity and a shared passion for offensive
+          security. Founded by Sakibul Ali Khan, the team started its journey in
+          2022, initially competing in Capture The Flag (CTF) events and quickly
+          gaining recognition for its sharp technical skills and teamwork.
+        </p>
+        <p>
+          What started as a competitive team has grown into a collective of
+          researchers, programmers, and bug hunters who are deeply committed to
+          understanding and securing the digital world. We come from diverse
+          academic and technical backgrounds, but we share the same mindset:
+          always question, always explore, always improve.
+        </p>
+        <p>
+          At our core, we are problem solvers. We thrive in high-pressure
+          scenarios, whether during timed CTF competitions or real-world adversary
+          simulations. Every member brings unique strengths to the table, and
+          collaboration is our greatest tool. We invest heavily in knowledge
+          sharing, peer learning, and constant upskilling—not just to improve
+          ourselves, but to uplift the community around us.
+        </p>
+        <div id="hidden_team"></div>
+      </section>
+
+      <!-- Team Members Section -->
+      <section id="team">
+  <div class="team-filter-bar" role="tablist" aria-label="Team filters">
+    <button class="chip active" data-filter="all" role="tab" aria-selected="true">All</button>
+    <button class="chip" data-filter="lead" role="tab" aria-selected="false">Lead</button>
+    <button class="chip" data-filter="core" role="tab" aria-selected="false">Core</button>
+    <button class="chip" data-filter="rnd" role="tab" aria-selected="false">R&amp;D and Designs</button>
+    <button class="chip" data-filter="ctf" role="tab" aria-selected="false">CTF</button>
+    <button class="chip" data-filter="advisories" role="tab" aria-selected="false">Advisories</button>
+  </div>
+
+        <h2>Meet the Team</h2>
+        <div class="team-member">
+          <div class="team-card">
+            <img src="images/Sakibul%20Ali%20Khan.webp" alt="Sakibul Ali Khan - Hidden Investigations">
+            <h3>Sakibul Ali Khan</h3>
+            <p>Founder & Lead Researcher</p>
+            <div class="personal_link">
+              <ion-icon name="logo-linkedin"></ion-icon>
+              <a href="https://www.linkedin.com/in/sakibulalikhan/" target="_blank">LinkedIn</a><ion-icon name="logo-github"></ion-icon>
+              <a href="https://github.com/sakibulalikhan" target="_blank">Github</a>
+            </div>
+          </div>
+          <div class="team-card">
+            <img src="images/Venkat%20Krishna.webp" alt="Venkat Krishna - Hidden Investigations">
+            <h3>Venkat Krishna</h3>
+            <p>Senior Cloud Security Engineer - OSCP - 2X AWS SCS</p>
+            <div class="personal_link">
+              <ion-icon name="logo-linkedin"></ion-icon>
+              <a href="https://www.linkedin.com/in/venkat-k-817488272/" target="_blank">LinkedIn</a><ion-icon name="logo-github"></ion-icon>
+              <a href="./images/" target="_blank">Github</a>
+            </div>
+          </div>
+          <div class="team-card">
+            <img src="images/Tanzil%20Dewan%20Shahed.webp" alt="Tanzil Dewan Shahed - Hidden Investigations">
+            <h3>Tanzil Dewan Shahed</h3>
+            <p>OSINT Specialist</p>
+            <div class="personal_link">
+              <ion-icon name="logo-linkedin"></ion-icon>
+              <a href="https://www.linkedin.com/in/tanzil-dewan-shahed-8835bb2a7/" target="_blank">LinkedIn</a><ion-icon name="logo-github"></ion-icon>
+              <a href="https://github.com/r00tshahed" target="_blank">Github</a>
+            </div>
+          </div>
+          <div class="team-card">
+            <img src="images/Eftasib%20Araf%20Depro.webp" alt="Eftasib Araf Depro - Hidden Investigations">
+            <h3>Eftasib Araf Depro</h3>
+            <p>Web Analyst</p>
+            <div class="personal_link">
+              <ion-icon name="logo-linkedin"></ion-icon>
+              <a href="https://www.linkedin.com/in/depro0x" target="_blank">LinkedIn</a>
+              <ion-icon name="logo-github"></ion-icon>
+              <a href="https://github.com/depro0x" target="_blank">Github</a>
+            </div>
+          </div>
+          <div class="team-card">
+            <img src="images/Milon%20Das.webp" alt="Milon Das - Hidden Investigations">
+            <h3>Milon Das</h3>
+            <p>Forensics Analyst</p>
+            <div class="personal_link">
+              <ion-icon name="logo-linkedin"></ion-icon>
+
+              <a href="https://www.linkedin.com/in/milon-das-a25395281/" target="_blank">LinkedIn</a>
+              <ion-icon name="logo-github"></ion-icon>
+
+              <a href="https://github.com/milondas0002" target="_blank">Github</a>
+            </div>
+          </div>
+
+          <div class="team-card">
+            <img src="images/Hakim%20Sifat.webp" alt="Hakim Sifat - Hidden Investigations">
+            <h3>Hakim Sifat</h3>
+            <p>RE & Binary Exploit</p>
+            <div class="personal_link">
+              <ion-icon name="logo-linkedin"></ion-icon>
+
+              <a href="https://www.linkedin.com/in/hakimshifat/" target="_blank">LinkedIn</a>
+              <ion-icon name="logo-github"></ion-icon>
+
+              <a href="https://github.com/hakimshifat/" target="_blank">Github</a>
+            </div>
+          </div>
+          <div class="team-card">
+            <img src="images/Mostafa%20Rifat%20Tazwar.webp" alt="Mostafa Rifat Tazwar - Hidden Investigations">
+            <h3>Mostafa Rifat Tazwar</h3>
+            <p>Crypto Analyst</p>
+            <div class="personal_link">
+              <ion-icon name="logo-linkedin"></ion-icon>
+              <a href="https://www.linkedin.com/in/mostafa-rifat-tazwar/" target="_blank">LinkedIn</a><ion-icon name="logo-github"></ion-icon>
+              <a href="https://github.com/mrtaz77" target="_blank">Github</a>
+            </div>
+          </div>
+          <div class="team-card">
+            <img src="images/Mohammad%20Mahid%20Alam.webp" alt="Mohammad Mahid Alam - Hidden Investigations">
+            <h3>Mohammad Mahid Alam</h3>
+            <p>Reverse Engineer & Binary Exploitation</p>
+            <div class="personal_link">
+              <ion-icon name="logo-linkedin"></ion-icon>
+              <a href="https://www.linkedin.com/in/mahidsec" target="_blank">LinkedIn</a>
+              <ion-icon name="logo-github"></ion-icon>
+              <a href="https://github.com/mahidsec" target="_blank">Github</a>
+            </div>
+          </div>
+
+          <div class="team-card">
+            <img src="images/Nimrod%20Palomar.webp" alt="Nimrod Palomar - Hidden Investigations">
+            <h3>Nimrod Palomar</h3>
+            <p>Forensics Analyst</p>
+            <div class="personal_link">
+              <ion-icon name="logo-linkedin"></ion-icon>
+
+              <a href="www.linkedin.com/in/nimrod-third-palomar-714197346/" target="_blank">LinkedIn</a>
+              <ion-icon name="logo-github"></ion-icon>
+
+              <a href="https://github.com/yazuu07" target="_blank">Github</a>
+            </div>
+          </div>
+          <div class="team-card">
+            <img src="images/Harry%20Athwal.webp" alt="Harry Athwal - Hidden Investigations">
+            <h3>Harry Athwal</h3>
+            <p>RE & Forensics Analyst</p>
+            <div class="personal_link">
+              <ion-icon name="logo-linkedin"></ion-icon>
+
+              <a href="https://www.linkedin.com/in/harry-athwal-90780819a/" target="_blank">LinkedIn</a>
+              <ion-icon name="logo-github"></ion-icon>
+
+              <a href="https://github.com/Hrjyot" target="_blank">Github</a>
+            </div>
+          </div>
+          <div class="team-card">
+            <img src="images/Md.%20Asifuzzaman.webp" alt="Md. Asifuzzaman - Hidden Investigations">
+            <h3>Md. Asifuzzaman</h3>
+            <p>Crypto Analyst</p>
+            <div class="personal_link">
+              <ion-icon name="logo-linkedin"></ion-icon>
+              <a href="https://www.linkedin.com/in/asifxasif/" target="_blank">LinkedIn</a>
+              <ion-icon name="logo-github"></ion-icon>
+              <a href="https://github.com/AsifxAsif" target="_blank">Github</a>
+            </div>
+          </div>
+          <div class="team-card">
+            <img src="images/Mehedi%20Hasan.webp" alt="Mehedi Hasan - Hidden Investigations">
+            <h3>Mehedi Hasan</h3>
+            <p>Web Analyst</p>
+            <div class="personal_link">
+              <ion-icon name="logo-twitter"></ion-icon>
+
+              <a href="https://x.com/0x0mehedi" target="_blank">X</a>
+              <ion-icon name="logo-github"></ion-icon>
+
+              <a href="https://github.com/0x0mehedi" target="_blank">Github</a>
+            </div>
+          </div>
+        </div>
+        <div id="hidden_work"></div>
+      </section>
+
+      <!-- Work With Us Section -->
+      <section id="work-with-us">
+        <h2>Work With Us</h2>
+        <div class="work-with-us-container v-services-grid">
+          <div class="work-card">
+            <h3>CTF Partner & Training</h3>
+            <p>
+              Design high-quality CTF challenges, provide infrastructure, guide
+              participants, and offer specialized CTF skills training.
+            </p>
+          </div>
+          <div class="work-card">
+            <h3>Cybersecurity Research</h3>
+            <p>
+              Discover and analyze security vulnerabilities, develop advanced
+              tools, and publish impactful research.
+            </p>
+          </div>
+          <div class="work-card">
+            <h3>Penetration Testing & VAPT</h3>
+            <p>
+              Comprehensive web, mobile, API, and cloud security assessments
+              following industry standards.
+            </p>
+          </div>
+          <div class="work-card">
+            <h3>Collaboration</h3>
+            <p>
+              Joint ventures in open-source development, threat modeling, and
+              more.
+            </p>
+          </div>
+          <div class="work-card">
+            <h3>Workshops, Talks</h3>
+            <p>
+              Hands-on sessions, technical deep-dives, and competitive
+              cybersecurity exercises.
+            </p>
+          </div>
+          <div class="work-card">
+            <h3>Threat Intelligence & OSINT</h3>
+            <p>
+              Monitor emerging threats, track malicious actors, and collect
+              intelligence from surface, deep, and dark web sources.
+            </p>
+          </div>
+        </div>
+        <div id="hidden_collaboration"></div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact Us</h2>
+        <form action="https://formsubmit.co/083aefa50e3a9213211d79e2b97540de" method="POST" onsubmit="return validateCaptcha();">
+          <input type="hidden" name="_subject" value="Website Form Submission!">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://hiddeninvestigations.net/assets/thanks.html">
+          <input type="text" name="name" placeholder="Name" required="">
+          <input type="email" name="email" placeholder="Email" required="">
+          <textarea name="message" placeholder="Message" required=""></textarea>
+
+          <div style="
+              display: flex;
+              align-items: center;
+              gap: 10px;
+              margin-bottom: 10px;
+            ">
+            <label for="captcha_input" style="font-weight: bold">Solve this:</label>
+            <span id="captcha" style="font-size: 16px">12 + 4</span>
+          </div>
+
+          <div style="
+              display: flex;
+              align-items: center;
+              gap: 15px;
+              margin-bottom: 10px;
+            ">
+            <input type="text" id="captcha_input" placeholder="Enter the result" required="" style="width: 120px">
+            <button type="button" onclick="generateCaptcha()" style="
+                padding: 10px 15px;
+                background-color: #a3a000;
+                color: white;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+              ">
+              ↻
+            </button>
+          </div>
+
+          <button type="submit" style="width: 200px">Send</button>
+        </form>
+        <div id="hidden_contact"></div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-inner">
+          <p>
+            © 2022-2025
+            <a href="https://hiddeninvestigations.net/" target="_blank" rel="noopener noreferrer">
+              Hidden Investigations
+            </a>
+            — Tailored by security researchers.
+          </p>
+          <div class="social-links">
+            <a href="https://www.linkedin.com/company/hiddeninvestigations" target="_blank">
+              <ion-icon name="logo-linkedin"></ion-icon>
+              LinkedIn
+            </a>
+            <a href="https://www.facebook.com/hiddeninvestigations" target="_blank">
+              <ion-icon name="logo-facebook"></ion-icon>
+              Facebook
+            </a>
+            <a href="https://www.instagram.com/hiddeninvestigations" target="_blank">
+              <ion-icon name="logo-instagram"></ion-icon>
+              Instagram
+            </a>
+            <a href="https://x.com/hisecuritylab" target="_blank">
+              <ion-icon name="logo-twitter"></ion-icon>
+              X
+            </a>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Bootstrap 5 JS (only for dropdown functionality) -->
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+      <script>
+        let captchaResult;
+
+        function generateCaptcha() {
+          let num1, num2;
+
+          do {
+            num1 = Math.floor(Math.random() * 20);
+            num2 = Math.floor(Math.random() * 20);
+          } while (num1 === 0 || num2 === 0 || num1 === num2);
+
+          captchaResult = num1 + num2;
+
+          const captchaElement = document.getElementById("captcha");
+          if (captchaElement) {
+            captchaElement.innerText = `${num1} + ${num2}`;
+            console.log(
+              `Generated CAPTCHA: ${num1} + ${num2} = ${captchaResult}`
+            );
+          } else {
+            console.warn("Captcha element not found!");
+          }
+        }
+
+        function validateCaptcha() {
+          const userInput = document.getElementById("captcha_input").value;
+          if (parseInt(userInput) !== captchaResult) {
+            alert("Incorrect captcha. Please try again.");
+            generateCaptcha();
+            return false;
+          }
+          return true;
+        }
+
+        document.addEventListener("DOMContentLoaded", generateCaptcha);
+      </script>
+
+      <!-- Script for navbar scroll effect -->
+      <script>
+        // Add background when scrolled
+        document.addEventListener('DOMContentLoaded', function() {
+          const header = document.getElementById('header');
+          window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+              header.classList.add('scrolled');
+            } else {
+              header.classList.remove('scrolled');
+            }
+          });
+        });
+      </script>
+
+      <script type="module" src="js/ionicons.esm.js"></script>
+      <script nomodule="" src="js/ionicons.js"></script>
+    <script defer="" src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" data-cf-beacon="{" version":"2024.11.0","token":"3b76f4e8375b463483fa74edf41f5340","r":1,"server_timing":{"name":{"cfcachestatus":true,"cfedge":true,"cfextpri":true,"cfl4":true,"cforigin":true,"cfspeedbrain":true},"location_startswith":null}}"="" crossorigin="anonymous"></script>
+
+
+    <script src="team-filters.js" defer></script>
+    <script src="vintage-fixes.js" defer></script>
+    <script src="v6-social.js" defer></script>
+  </body></html>
+  </main>
+    <script src="team-filters.js" defer></script>
+    <script src="vintage-fixes.js" defer></script>
+    <script src="v6-social.js" defer></script>
+  </body></html>
